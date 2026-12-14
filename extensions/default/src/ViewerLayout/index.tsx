@@ -7,6 +7,7 @@ import ViewerHeader from './ViewerHeader';
 import SidePanelWithServices from '../Components/SidePanelWithServices';
 import { Onboarding, ResizablePanelGroup, ResizablePanel, ResizableHandle } from '@ohif/ui-next';
 import useResizablePanels from './ResizablePanelsHook';
+import { useMobileLayout } from './dis/useMobileLayout';
 
 const resizableHandleClassName = 'mt-[1px] bg-background';
 
@@ -40,6 +41,7 @@ function ViewerLayout({
 
   const [hasRightPanels, setHasRightPanels] = useState(hasPanels('right'));
   const [hasLeftPanels, setHasLeftPanels] = useState(hasPanels('left'));
+  const mobile = useMobileLayout(hasLeftPanels, hasRightPanels);
   const [leftPanelClosedState, setLeftPanelClosed] = useState(leftPanelClosed);
   const [rightPanelClosedState, setRightPanelClosed] = useState(rightPanelClosed);
 
@@ -149,7 +151,7 @@ function ViewerLayout({
   const viewportComponents = viewports.map(getViewportComponentData);
 
   return (
-    <div>
+    <div {...mobile.root}>
       <ViewerHeader
         hotkeysManager={hotkeysManager}
         extensionManager={extensionManager}
@@ -168,10 +170,12 @@ function ViewerLayout({
               <>
                 <ResizablePanel {...resizableLeftPanelProps}>
                   <SidePanelWithServices
+                    key={mobile.browserKey}
                     side="left"
                     isExpanded={!leftPanelClosedState}
                     servicesManager={servicesManager}
                     {...leftPanelProps}
+                    {...mobile.panel('left')}
                   />
                 </ResizablePanel>
                 <ResizableHandle
@@ -209,6 +213,7 @@ function ViewerLayout({
                     isExpanded={!rightPanelClosedState}
                     servicesManager={servicesManager}
                     {...rightPanelProps}
+                    {...mobile.panel('right')}
                   />
                 </ResizablePanel>
               </>
@@ -216,6 +221,7 @@ function ViewerLayout({
           </ResizablePanelGroup>
         </React.Fragment>
       </div>
+      {mobile.controls}
       <Onboarding tours={customizationService.getCustomization('ohif.tours')} />
       <InvestigationalUseDialog dialogConfiguration={appConfig?.investigationalUseDialog} />
     </div>

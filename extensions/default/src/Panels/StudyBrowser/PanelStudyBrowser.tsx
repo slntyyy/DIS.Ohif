@@ -25,6 +25,7 @@ import { CallbackCustomization } from 'platform/core/src/types';
 import { type TabsProps } from '@ohif/core/src/utils/createStudyBrowserTabs';
 import { thumbnailNoImageModalities } from '@ohif/core/src/utils/thumbnailNoImageModalities';
 import { resolveThumbnailDetails } from './resolveThumbnailDetails';
+import { Filmstrip } from '../../ViewerLayout/dis/Filmstrip';
 
 const { sortStudyInstances, formatDate, formatTime, createStudyBrowserTabs } = utils;
 
@@ -459,6 +460,7 @@ function PanelStudyBrowser({
   return (
     <>
       <>
+        <Filmstrip items={displaySets} active={activeDisplaySetInstanceUIDs} select={onDoubleClickThumbnailHandler} />
         <PanelStudyBrowserHeader
           viewPresets={viewPresets}
           updateViewPresetValue={updateViewPresetValue}

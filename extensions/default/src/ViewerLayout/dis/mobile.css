@@ -1,0 +1,61 @@
+.dis-viewer .dis-toggle[aria-expanded='true'] {
+  background: hsl(var(--muted));
+}
+
+.dis-viewer .dis-shade {
+  position: fixed;
+  inset: var(--head) 0 var(--dock);
+  background: rgb(0 0 0 / 50%);
+  z-index: 15;
+}
+
+/* Override inline panel sizing without changing the desktop panel manager. */
+.dis-viewer [data-panel-id='viewerLayoutResizableViewportGridPanel'] {
+  flex: 1 1 100% !important;
+}
+
+.dis-viewer [data-panel-resize-handle-id],
+.dis-viewer [data-panel-id='viewerLayoutResizableLeftPanel'],
+.dis-viewer [data-panel-id='viewerLayoutResizableRightPanel'] {
+  display: none;
+}
+
+.dis-viewer[data-drawer='left'] [data-panel-id='viewerLayoutResizableLeftPanel'],
+.dis-viewer[data-drawer='right'] [data-panel-id='viewerLayoutResizableRightPanel'] {
+  display: block;
+  position: absolute;
+  inset-block: 0;
+  z-index: 16;
+  width: 280px;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  background: hsl(var(--background));
+}
+
+.dis-viewer[data-drawer='left'] [data-panel-id='viewerLayoutResizableLeftPanel'] {
+  left: 0;
+}
+.dis-viewer[data-drawer='right'] [data-panel-id='viewerLayoutResizableRightPanel'] {
+  right: 0;
+}
+
+.dis-viewer > .fixed:has([data-cy='confirm-and-hide-button']) {
+  bottom: calc(var(--dock) + 6px);
+  height: auto;
+}
+
+.dis-viewer > .fixed:has([data-cy='confirm-and-hide-button']) > div {
+  padding: 8px;
+  gap: 6px;
+  width: 96%;
+  flex-wrap: wrap;
+}
+
+.dis-viewer > .fixed:has([data-cy='confirm-and-hide-button']) > div > div {
+  flex: 1 1 156px;
+  gap: 4px;
+}
+
+.dis-viewer > .fixed:has([data-cy='confirm-and-hide-button']) > div > div > div > div {
+  font-size: 13px;
+}

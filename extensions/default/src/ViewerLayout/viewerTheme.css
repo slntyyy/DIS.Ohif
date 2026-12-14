@@ -1,8 +1,2 @@
-.ohif-viewer-header-theme [data-tool] button {
-  color: hsl(var(--popover-foreground) / 0.8);
-}
-
-.ohif-viewer-header-theme [data-tool] button:hover {
-  background-color: hsl(var(--muted));
-  color: hsl(var(--popover-foreground));
-}
+@import './dis/desktop.css';
+@import './dis/mobile.css';
