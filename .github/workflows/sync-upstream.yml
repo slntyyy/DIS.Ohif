@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   sync:
+    if: github.repository == 'slntyyy/DIS.Ohif' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,9 +25,10 @@ jobs:
 
       - name: Fetch and merge upstream
         run: |
-          git remote add upstream https://github.com/OHIF/Viewers.git
-          git fetch upstream master
-          git merge upstream/master --ff-only
+          git fetch --no-tags https://github.com/OHIF/Viewers.git refs/heads/master
+          git merge --no-edit FETCH_HEAD
+          git switch -c develop origin/develop
+          git merge --no-edit master
 
-      - name: Push synchronized branch
-        run: git push origin master
+      - name: Update both personal branches together
+        run: git push --atomic origin master develop
