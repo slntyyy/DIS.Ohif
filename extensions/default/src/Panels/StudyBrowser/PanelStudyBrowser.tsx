@@ -460,7 +460,7 @@ function PanelStudyBrowser({
   return (
     <>
       <>
-        <Filmstrip items={displaySets} active={activeDisplaySetInstanceUIDs} select={onDoubleClickThumbnailHandler} />
+        <Filmstrip studies={studyDisplayList} items={displaySets} active={activeDisplaySetInstanceUIDs} select={onDoubleClickThumbnailHandler} />
         <PanelStudyBrowserHeader
           viewPresets={viewPresets}
           updateViewPresetValue={updateViewPresetValue}

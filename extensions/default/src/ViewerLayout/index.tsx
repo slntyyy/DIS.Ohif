@@ -153,6 +153,7 @@ function ViewerLayout({
   return (
     <div {...mobile.root}>
       <ViewerHeader
+        panelMenu={mobile.menu}
         hotkeysManager={hotkeysManager}
         extensionManager={extensionManager}
         servicesManager={servicesManager}

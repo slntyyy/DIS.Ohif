@@ -15,6 +15,7 @@ import {
   SmartScrollbarEndpoints,
 } from '@ohif/ui-next';
 import { getViewportImageIds } from './helpers';
+import { DisSliceBar } from './DisSliceBar';
 import {
   useLoadedSliceBytes,
   useProgressScrollbarMode,
@@ -130,6 +131,20 @@ function ViewportSliceProgressScrollbar({
 
   if (!numberOfSlices || numberOfSlices <= 1) {
     return null;
+  }
+
+  const host = element?.closest('.dis-viewer');
+  if (host) {
+    return (
+      <DisSliceBar
+        host={element.closest('[class~="group/pane"]') || host}
+        viewportId={viewportId}
+        value={imageIndex || 0}
+        total={numberOfSlices}
+        onChange={onScrollbarValueChange}
+        loaded={isFullMode && !isFullyLoaded ? loadedBytes : undefined}
+      />
+    );
   }
 
   return (

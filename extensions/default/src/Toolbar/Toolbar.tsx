@@ -7,6 +7,7 @@ import { useToolbar } from '@ohif/core';
  * @interface ToolbarProps
  */
 interface ToolbarProps {
+  arrange?: (buttons: React.ReactElement[]) => React.ReactNode;
   /**
    * The section of buttons to display in the toolbar.
    * Common values include 'primary', 'secondary', 'tertiary', etc.
@@ -28,7 +29,7 @@ interface ToolbarProps {
   location?: number;
 }
 
-export function Toolbar({ buttonSection = 'primary', viewportId, location }: ToolbarProps) {
+export function Toolbar({ buttonSection = 'primary', viewportId, location, arrange = buttons => buttons }: ToolbarProps) {
   const {
     toolbarButtons,
     onInteraction,
@@ -47,7 +48,7 @@ export function Toolbar({ buttonSection = 'primary', viewportId, location }: Too
 
   return (
     <>
-      {toolbarButtons?.map(toolDef => {
+      {arrange(toolbarButtons.map(toolDef => {
         if (!toolDef) {
           return null;
         }
@@ -92,7 +93,7 @@ export function Toolbar({ buttonSection = 'primary', viewportId, location }: Too
             {tool}
           </div>
         );
-      })}
+      }).filter(Boolean))}
     </>
   );
 }

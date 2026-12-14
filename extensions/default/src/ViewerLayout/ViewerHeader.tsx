@@ -8,9 +8,16 @@ import { Toolbar } from '../Toolbar/Toolbar';
 import { preserveQueryParameters } from '@ohif/app';
 import { Types } from '@ohif/core';
 import './viewerTheme.css';
+import { FullscreenButton } from './dis/FullscreenButton';
 import { ToolMenu } from './dis/ToolMenu';
 
-function ViewerHeader({ appConfig }: withAppTypes<{ appConfig: AppTypes.Config }>) {
+function ViewerHeader({
+  appConfig,
+  panelMenu,
+}: withAppTypes<{
+  appConfig: AppTypes.Config;
+  panelMenu: Array<{ title: string; icon: string; onClick: () => void }>;
+}>) {
   const { servicesManager, extensionManager } = useSystem();
   const { customizationService } = servicesManager.services;
 
@@ -54,8 +61,7 @@ function ViewerHeader({ appConfig }: withAppTypes<{ appConfig: AppTypes.Config }
   // Whatever fills the right side of the menu bar, in order: undo/redo then
   // patient info by default. Each item is rendered as a component, so it can
   // bring its own hooks, and reordering the list reorders the header.
-  const rightSideItems =
-    customizationService.getCustomization('ohif.headerRightSide')?.items ?? [];
+  const rightSideItems = customizationService.getCustomization('ohif.headerRightSide')?.items ?? [];
 
   const menuOptions = [
     {
@@ -107,12 +113,16 @@ function ViewerHeader({ appConfig }: withAppTypes<{ appConfig: AppTypes.Config }
   return (
     <Header
       className="ohif-viewer-header-theme"
-      menuOptions={menuOptions}
+      menuOptions={[...panelMenu, ...menuOptions]}
       isReturnEnabled={!!appConfig.showStudyList}
       onClickReturnButton={onClickReturnButton}
       WhiteLabeling={appConfig.whiteLabeling}
       Secondary={<Toolbar buttonSection="secondary" />}
-      RightSide={rightSideItems.map((Item, index) => (
+      RightSide={[
+        ...rightSideItems.slice(0, 1),
+        FullscreenButton,
+        ...rightSideItems.slice(1),
+      ].map((Item, index) => (
         // The list is static per configuration, so the index is a stable key.
         <Item key={index} />
       ))}

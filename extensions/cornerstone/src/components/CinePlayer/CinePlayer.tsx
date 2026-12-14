@@ -38,7 +38,8 @@ function WrappedCinePlayer({
 
     const { viewports } = viewportGridService.getState();
     const { displaySetInstanceUIDs } = viewports.get(viewportId);
-    let frameRate = 24;
+    const disViewer = enabledVPElement.closest('.dis-viewer');
+    let frameRate = disViewer ? cines[viewportId]?.frameRate || 30 : 24;
     let isPlaying = cines[viewportId]?.isPlaying || false;
     displaySetInstanceUIDs.forEach(displaySetInstanceUID => {
       const displaySet = displaySetService.getDisplaySetByUID(displaySetInstanceUID);
@@ -133,7 +134,8 @@ function WrappedCinePlayer({
     };
   }, [cines, viewportId, cineService, enabledVPElement, cineHandler]);
 
-  if (!isCineEnabled) {
+  const hasDisControls = enabledVPElement?.closest('.dis-viewer')?.querySelector('.dis-viewport-controls');
+  if (!isCineEnabled || (!dynamicInfo && hasDisControls)) {
     return null;
   }
 

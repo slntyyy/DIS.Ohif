@@ -1,7 +1,3 @@
-.dis-viewer .dis-toggle[aria-expanded='true'] {
-  background: hsl(var(--muted));
-}
-
 .dis-viewer .dis-shade {
   position: fixed;
   inset: var(--head) 0 var(--dock);

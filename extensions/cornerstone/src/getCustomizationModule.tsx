@@ -1,4 +1,4 @@
-import viewportOverlayCustomization from './customizations/viewportOverlayCustomization';
+import viewportOverlayCustomization from './customizations/disCornerInfo';
 import getSegmentationPanelCustomization from './customizations/segmentationPanelCustomization';
 import layoutSelectorCustomization from './customizations/layoutSelectorCustomization';
 import viewportToolsCustomization from './customizations/viewportToolsCustomization';

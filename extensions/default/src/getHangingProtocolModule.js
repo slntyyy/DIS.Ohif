@@ -27,6 +27,7 @@ const defaultProtocol = {
       viewportType: 'stack',
       toolGroupId: 'default',
       allowUnmatchedView: true,
+      initialImageOptions: { preset: 'middle' },
       syncGroups: [
         {
           type: 'hydrateseg',

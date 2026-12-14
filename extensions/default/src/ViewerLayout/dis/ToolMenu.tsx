@@ -1,8 +1,34 @@
-﻿import React, { useEffect, useState } from 'react';
+import { Playback, LayoutMenu } from './ViewerControls';
+import React, { useEffect, useState } from 'react';
 import { useSystem, useToolbar } from '@ohif/core';
 import { Toolbar } from '../../Toolbar/Toolbar';
 
+import { CornerInfoButton } from './CornerInfoButton';
+import { registerTransforms } from './transformTools';
+import { mainMenuOrder, hiddenMainTools } from './mainMenuOrder';
+
 export function ToolMenu() {
+  const [visible, setVisible] = useState(true);
+  function arrange(buttons: React.ReactElement[]) {
+    const entries = new Map(buttons.map(button => [String(button.key), button]));
+    entries.set('DisCine', <Playback key='DisCine'/>);
+    if(entries.has('Layout')) entries.set('Layout', <LayoutMenu key='Layout'/>);
+    hiddenMainTools.forEach(id => entries.delete(id));
+    entries.set(
+      'CornerInfo',
+      <CornerInfoButton
+        key="CornerInfo"
+        visible={visible}
+        onToggle={() => setVisible(value => !value)}
+      />
+    );
+    const ordered = mainMenuOrder.map(id => {
+      const button = entries.get(id);
+      entries.delete(id);
+      return button;
+    });
+    return [...ordered, ...entries.values()];
+  }
   const { servicesManager } = useSystem();
   const { toolbarService } = servicesManager.services;
   const [section, setSection] = useState('primary');
@@ -12,7 +38,7 @@ export function ToolMenu() {
   const ready = toolbarButtons.length > 0;
   useEffect(() => {
     if (!ready || transform) return;
-    const tools = ['rotate-right', 'flipHorizontal'].filter(id => toolbarService.getButton(id));
+    const tools = registerTransforms(toolbarService);
     if (tools.length) {
       toolbarService.updateSection('disTransform', tools);
       setTransform(true);
@@ -46,9 +72,13 @@ export function ToolMenu() {
       </nav>
       <div
         className="dis-tools"
+        data-corners={visible}
         key={section}
       >
-        <Toolbar buttonSection={section} />
+        <Toolbar
+          buttonSection={section}
+          arrange={section === 'primary' ? arrange : undefined}
+        />
       </div>
     </>
   );

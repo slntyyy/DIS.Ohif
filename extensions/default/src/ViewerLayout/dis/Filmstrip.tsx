@@ -1,15 +1,33 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-export function Filmstrip({ items, active, select }) {
+export function Filmstrip({ items, active, select, studies }) {
   const [host, setHost] = useState<HTMLElement | null>(null);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     setHost(document.querySelector<HTMLElement>('.dis-viewer'));
   }, []);
+  useEffect(() => {
+    if (!host || !open) return;
+    const closeOnViewport = (event: PointerEvent) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest('[data-panel-id="viewerLayoutResizableViewportGridPanel"]')
+      ) {
+        setOpen(false);
+      }
+    };
+    host.addEventListener('pointerdown', closeOnViewport, true);
+    return () => host.removeEventListener('pointerdown', closeOnViewport, true);
+  }, [host, open]);
+
   if (!host || !items.length) {
     return null;
   }
+  const current = items.find(item => active?.includes(item.displaySetInstanceUID)) ?? items[0];
+  const description = studies.find(
+    study => study.studyInstanceUid === current.StudyInstanceUID
+  )?.description;
   return createPortal(
     <section
       className="dis-film"
@@ -58,7 +76,8 @@ export function Filmstrip({ items, active, select }) {
           >
             <path d="M1 1h7v6H1zm9 0h7v6h-7zM1 9h7v5H1zm9 0h7v5h-7zM4 16h10v1H4z" />
           </svg>
-          序列 ({items.length}) {open ? '⌄' : '⌃'}
+          <span>序列 ({items.length})</span>
+          {description && <strong title={description}>{description}</strong>}
         </button>
       </footer>
     </section>,

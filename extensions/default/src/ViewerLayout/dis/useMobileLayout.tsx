@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 type Side = 'left' | 'right';
@@ -25,18 +25,16 @@ export function useMobileLayout(left: boolean, right: boolean) {
     return () => window.removeEventListener('keydown', escape);
   }, [drawer, left, right]);
 
-  const toggle = (side: Side, label: string) => (
-    <button
-      type="button"
-      className={'dis-toggle dis-' + side}
-      aria-expanded={drawer === side}
-      onClick={() => setDrawer(drawer === side ? null : side)}
-    >
-      {label}
-    </button>
-  );
-
+  const option = (side: Side, title: string, icon: string) => ({
+    title,
+    icon,
+    onClick: () => setDrawer(current => (current === side ? null : side)),
+  });
   return {
+    menu: [
+      ...(left ? [option('left', zh ? '检查' : 'Studies', 'settings-study-list')] : []),
+      ...(right ? [option('right', zh ? '面板' : 'Panels', 'panel-right')] : []),
+    ],
     root: { className: 'dis-viewer', 'data-drawer': drawer },
     browserKey,
     panel: (side: Side) => ({
@@ -52,8 +50,6 @@ export function useMobileLayout(left: boolean, right: boolean) {
     }),
     controls: (
       <>
-        {left && toggle('left', zh ? '检查' : 'Series')}
-        {right && toggle('right', zh ? '面板' : 'Panels')}
         {drawer && (
           <button
             type="button"
