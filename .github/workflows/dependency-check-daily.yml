@@ -104,8 +104,16 @@ jobs:
             --out "$RUNNER_TEMP/dist-packages.json"
       - name: Audit the lockfile and write the summary
         run: |
+          result=0
           node tools/.scripts/dependency-audit/daily.mjs \
             --lockfile target/pnpm-lock.yaml \
             --workspace target/pnpm-workspace.yaml \
             --dist-packages "$RUNNER_TEMP/dist-packages.json" \
-            --label "$BRANCH"
+            --label "$BRANCH" || result=$?
+          # Mirror only the package names from the existing summary. Keep
+          # the original exit code for both findings and infrastructure errors.
+          if [ "$result" = 1 ] && [ -s "$GITHUB_STEP_SUMMARY" ]; then
+            awk -F'|' '/^### Review immediately / {show=1;next} /^### / {show=0}
+              show && /^\| \[GHSA-/ {print "Package to update:" $3}' "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$result"
