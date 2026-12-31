@@ -84,7 +84,8 @@ overrides:
   package-json: 8.1.1
   rollup: 2.80.0
   body-parser: 1.20.9
-  axios: 1.20.0
+  axios: 1.23.0
+  'es-toolkit@>=1.0.0 <1.54.0': 1.54.0
   core-js: 3.45.1
   '@babel/runtime-corejs2': 7.26.10
   tapable: 2.2.2
@@ -131,8 +132,8 @@ overrides:
   'brace-expansion@>=3.0.0 <3.0.3': 3.0.6
   'brace-expansion@>=4.0.0 <5.0.11': 5.0.11
   'joi@>=17.2.0 <17.13.9': 17.13.9
-  'js-yaml@>=3.0.0 <3.15.2': 3.15.2
-  'js-yaml@>=4.0.0 <4.3.2': 4.3.2
+  'js-yaml@>=3.0.0 <3.15.3': 3.15.3
+  'js-yaml@>=4.0.0 <4.3.3': 4.3.3
   'postcss@<8.5.26': 8.5.26
   'pacote@>=11.2.7 <21.5.1': 21.5.1
   # browserslist reaches the tree only through @babel/helper-compilation-targets
