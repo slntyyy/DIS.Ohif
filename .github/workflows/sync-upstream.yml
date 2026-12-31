@@ -8,12 +8,16 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: dis-ohif-upstream
+  cancel-in-progress: false
+
 jobs:
   sync:
     if: github.repository == 'slntyyy/DIS.Ohif' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 0
           ref: master
@@ -24,9 +28,27 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Fetch and merge upstream
+        shell: bash
         run: |
+          set -euo pipefail
           git fetch --no-tags https://github.com/OHIF/Viewers.git refs/heads/master
-          git merge --no-edit FETCH_HEAD
+          upstream=$(git rev-parse FETCH_HEAD)
+          if ! git merge-base --is-ancestor "$upstream" HEAD; then
+            base=$(git merge-base HEAD "$upstream")
+            if ! git diff --quiet "$base" "$upstream" -- .github/workflows; then
+              echo "### Upstream workflow changes retained for manual review" >> "$GITHUB_STEP_SUMMARY"
+              git diff --name-status "$base" "$upstream" -- .github/workflows >> "$GITHUB_STEP_SUMMARY"
+            fi
+            # The repository token cannot publish workflow changes. Keep our
+            # definitions, including when upstream adds or removes a file.
+            git merge --no-ff --no-commit "$upstream" || git rev-parse --verify MERGE_HEAD
+            git restore --source=HEAD --staged --worktree -- .github/workflows
+            if [[ -n "$(git ls-files -u)" ]]; then
+              git diff --name-only --diff-filter=U
+              exit 1
+            fi
+            git commit -m "同步 OHIF 官方更新 $upstream，保留个人工作流"
+          fi
           git switch -c develop origin/develop
           git merge --no-edit master
 
